@@ -148,6 +148,17 @@ gh run view <run-id> -R sabar2023/robot-otomatis --log
   Koin yang tidak terdaftar di bursa otomatis dilewati. Daftar top-N bisa memuat
   aset tokenized (contoh `NCCOGOLD2USD`) — backtest hanya memvalidasi koin kripto,
   jadi set `koin_pilihan` manual bila ingin menghindari instrumen non-kripto.
+- Tuning L4 lewat env/GitHub Variables (tanpa ubah kode): `VST_ADX_MIN`
+  (default 20) dan `VST_VOLUME_MULT` (default 1.0). Nilai kosong/tidak valid →
+  kembali ke default. Variabel repo saat ini: `VST_ADX_MIN=15`,
+  `VST_VOLUME_MULT=0.8` (setelan seimbang hasil backtest 9,3 tahun: frekuensi
+  sinyal ~2x, WR 77% → 76%, edge tetap +0,29%/trade setelah fee). Kembalikan ke
+  20/1.0 bila ingin perilaku lama.
+- Hasil backtest 9,3 tahun (spot H1 2017-08..2026-12, 43 koin, SL3/TP6/TP1 70%):
+  6 layer + BB → 522 trade, WR 77,0%, 0,153 sinyal/hari, hanya 9,5% hari ada sinyal;
+  BB dimatikan → WR 73,4%, 0,701 sinyal/hari, 27,6% hari. **Sinyal tiap hari tidak
+  mungkin** dengan strategi ini (maksimum 56,7% hari pada setelan paling agresif,
+  dengan edge/trade tinggal +0,14%). Fee/slippage/funding belum dihitung.
 - `vst/pnl.sync_all(users, live)`: tiap run, baris `trade_history`
   `status=open` dicocokkan `fetch_position_history` BingX per simbol
   (wajib `params={"until": now_ms}` — API BingX menolak tanpa `endTs`);

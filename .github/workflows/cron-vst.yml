@@ -38,6 +38,8 @@ jobs:
           VST_BB_TOUCH: ${{ vars.VST_BB_TOUCH || '1' }}
           VST_WATCHLIST_SIZE: ${{ vars.VST_WATCHLIST_SIZE }}
           VST_WATCHLIST_EXTRA: ${{ vars.VST_WATCHLIST_EXTRA }}
+          VST_ADX_MIN: ${{ vars.VST_ADX_MIN }}
+          VST_VOLUME_MULT: ${{ vars.VST_VOLUME_MULT }}
           BINGX_API_KEY: ${{ secrets.BINGX_API_KEY }}
           BINGX_SECRET_KEY: ${{ secrets.BINGX_SECRET_KEY }}
           BINGX_BACKUP_API_KEY: ${{ secrets.BINGX_BACKUP_API_KEY }}

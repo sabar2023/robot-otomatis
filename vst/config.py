@@ -27,6 +27,27 @@ def _timeframe_minutes(timeframe):
     return int(timeframe[:-1]) * multiplier
 
 
+def _env_int(name, default):
+    raw = os.getenv(name, "").strip()
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _env_float(name, default):
+    raw = os.getenv(name, "").strip()
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _env_symbols(name, default):
+    raw = os.getenv(name, "").strip() or default
+    return [item.strip().upper() for item in raw.split(",") if item.strip()]
+
+
 PRODUCT_NAME = "Robot Trading BrandBisnis (V5.0 H1 Multi-User)"
 TIMEFRAME = os.getenv("VST_TIMEFRAME", "1h").strip()
 TIMEFRAME_LABEL = TIMEFRAME.upper()
@@ -45,9 +66,9 @@ RSI_OVERBOUGHT = 70
 RSI_ENTRY_LONG_LO = 40
 RSI_ENTRY_SHORT_HI = 60
 VOLUME_SMA_PERIOD = 20
-VOLUME_MULT = float(os.getenv("VST_VOLUME_MULT", "1.0"))
+VOLUME_MULT = _env_float("VST_VOLUME_MULT", 1.0)
 ADX_PERIOD = 14
-ADX_MIN = 20
+ADX_MIN = _env_int("VST_ADX_MIN", 20)
 EMA_STACK_PERIODS = (7, 10, 20, 50)
 EMA_STACK_TOLERANCE_PCT = float(os.getenv("VST_EMA_STACK_TOL_PCT", "0.15"))
 EMA_STACK_MODE = os.getenv("VST_EMA_STACK_MODE", "med").strip().lower()
@@ -88,19 +109,6 @@ MARGIN_COIN = os.getenv("VST_MARGIN_COIN", "USDT" if EXEC_MODE == "real" else "V
 MIN_ORDER_USDT = float(os.getenv("VST_MIN_ORDER_USDT", "10"))
 SIMULATED_NOTIONAL_USDT = float(os.getenv("VST_SIM_NOTIONAL_USDT", "100"))
 EXECUTE_LIVE = os.getenv("VST_LIVE", "0").strip().lower() in ("1", "true", "yes", "on")
-
-
-def _env_int(name, default):
-    raw = os.getenv(name, "").strip()
-    try:
-        return int(raw)
-    except ValueError:
-        return default
-
-
-def _env_symbols(name, default):
-    raw = os.getenv(name, "").strip() or default
-    return [item.strip().upper() for item in raw.split(",") if item.strip()]
 
 
 WATCHLIST_SIZE = _env_int("VST_WATCHLIST_SIZE", 10)

@@ -89,7 +89,26 @@ MIN_ORDER_USDT = float(os.getenv("VST_MIN_ORDER_USDT", "10"))
 SIMULATED_NOTIONAL_USDT = float(os.getenv("VST_SIM_NOTIONAL_USDT", "100"))
 EXECUTE_LIVE = os.getenv("VST_LIVE", "0").strip().lower() in ("1", "true", "yes", "on")
 
-WATCHLIST_SIZE = int(os.getenv("VST_WATCHLIST_SIZE", "5"))
+
+def _env_int(name, default):
+    raw = os.getenv(name, "").strip()
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _env_symbols(name, default):
+    raw = os.getenv(name, "").strip() or default
+    return [item.strip().upper() for item in raw.split(",") if item.strip()]
+
+
+WATCHLIST_SIZE = _env_int("VST_WATCHLIST_SIZE", 10)
+WATCHLIST_EXTRA = _env_symbols(
+    "VST_WATCHLIST_EXTRA",
+    "DOGE,1000PEPE,WIF,FLOKI,1000BONK,1000SHIB,FARTCOIN,POPCAT,MEW,PNUT,"
+    "ACT,GOAT,MOODENG,CHILLGUY,TURBO,BRETT,CATI,HMSTR,NOT,DOGS",
+)
 
 BINGX_API_KEY = os.getenv("BINGX_API_KEY", "").strip()
 BINGX_SECRET_KEY = os.getenv("BINGX_SECRET_KEY", "").strip()

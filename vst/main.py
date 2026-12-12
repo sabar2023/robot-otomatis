@@ -292,7 +292,13 @@ def scan_once(live, only_email=None):
             else:
                 if "default" not in watch_cache:
                     watch_cache["default"], watch_src = watchlist.default_watchlist(chain)
-                    log.info("Watchlist default (top %d volume, %s): %s", config.WATCHLIST_SIZE, watch_src, ", ".join(watch_cache["default"]))
+                    log.info(
+                        "Watchlist default (top %d volume + %d koin meme/tambahan, %s): %s",
+                        config.WATCHLIST_SIZE,
+                        len(config.WATCHLIST_EXTRA),
+                        watch_src,
+                        ", ".join(watch_cache["default"]),
+                    )
                 coins = watch_cache["default"]
             for symbol in coins:
                 try:

@@ -66,7 +66,10 @@ yang sama via auth + RLS).
   tapi tanpa order live. Bila belum ada user di DB → fallback akun owner dari
   env `BINGX_API_KEY`/`BINGX_SECRET_KEY`.
 - **Watchlist per user:** `koin_pilihan[]` manual; jika kosong → default **top-5
-  volume 24h** bursa (env `VST_WATCHLIST_SIZE`).
+  volume 24h** bursa (env `VST_WATCHLIST_SIZE`) **+ daftar koin meme**
+  `VST_WATCHLIST_EXTRA` (default 20 koin: DOGE, 1000PEPE, WIF, FLOKI, 1000BONK,
+  1000SHIB, FARTCOIN, POPCAT, MEW, PNUT, ACT, GOAT, MOODENG, CHILLGUY, TURBO,
+  BRETT, CATI, HMSTR, NOT, DOGS).
 - **Mode default: DRY-RUN** — tidak ada order dikirim. Order live hanya jika
   `VST_LIVE=1` **dan** `ro_config.auto_trading=true` **dan** user
   `mode_otomatis=true`.
@@ -201,7 +204,7 @@ python3 main.py --loop
   user di Supabase (`users_profile`, `user_settings`, `trade_history`), API key
   terenkripsi Fernet, leverage 5–10x, margin terisolasi, position sizing
   10% sisa margin, SL/TP default ATR (bisa di-override user), watchlist
-  default top-5 volume, cron 1x/jam (`0 * * * *`).
+  default top-10 volume + 20 koin meme (`VST_WATCHLIST_EXTRA`), cron 1x/jam (`0 * * * *`).
 - 2026-10-26: sub-sistem VST (folder `vst/`) — eksekusi bracket order demo BingX, dry-run default, cron `cron-vst.yml`.
 - 2026-10-24: timeframe M15 → M5 (higher TF H1 → M15), window freshness 9.5 menit.
 - 2026-10-24: sinyal dua arah LONG/SHORT + rekomendasi leverage (futures standard).

@@ -58,7 +58,8 @@ gh run view <run-id> -R sabar2023/robot-otomatis --log
   bebas terkini; `margin_mode` `pct` = margin per order `margin_persen`% dari
   saldo bebas terkini (compounding dinamis). `mode_manual=false` (default) = mode Otomatis:
   engine mengabaikan `koin_pilihan`/`leverage`/`margin_persen`/`tp_persen`/
-  `sl_persen` dan memakai default (top-5 volume, leverage/SL/TP/margin dari
+  `sl_persen` dan memakai default (top-10 volume + daftar koin meme
+  `WATCHLIST_EXTRA`, leverage/SL/TP/margin dari
   `config`); `mode_manual=true` = mode Manual: semua nilai manual dipakai.
   RLS aktif; engine baca/lintas-user pakai service key, user Flutter baca data
   sendiri via auth. User owner pertama sudah diseed (sabarberkah2017@gmail.com).
@@ -139,10 +140,14 @@ gh run view <run-id> -R sabar2023/robot-otomatis --log
   WR 92,9% tapi sinyal turun jadi ~0,23/hari; uji 2019–2026 (`vst/backtest_long_bb.py`):
   WR 78,8%, 358 trade, tanpa tahun negatif, avg +0,61%/trade. Matikan dengan
   `VST_BB_TOUCH=0` bila ingin kembali 5 layer.
-- `vst/watchlist.default_watchlist(chain)` → top-N swap USDT (default 5) berdasarkan
-  volume 24h dari bursa pertama yang sukses; daftar bisa memuat aset tokenized
-  (contoh `NCCOGOLD2USD`) — backtest hanya memvalidasi koin kripto, jadi set
-  `koin_pilihan` manual bila ingin menghindari instrumen non-kripto.
+- `vst/watchlist.default_watchlist(chain)` → top-N swap USDT (default 10, `VST_WATCHLIST_SIZE`)
+  berdasarkan volume 24h dari bursa pertama yang sukses, **lalu ditambah** daftar
+  `VST_WATCHLIST_EXTRA` (`config.WATCHLIST_EXTRA`, default 20 koin meme: DOGE,
+  1000PEPE, WIF, FLOKI, 1000BONK, 1000SHIB, FARTCOIN, POPCAT, MEW, PNUT, ACT, GOAT,
+  MOODENG, CHILLGUY, TURBO, BRETT, CATI, HMSTR, NOT, DOGS) yang valid di bursa.
+  Koin yang tidak terdaftar di bursa otomatis dilewati. Daftar top-N bisa memuat
+  aset tokenized (contoh `NCCOGOLD2USD`) — backtest hanya memvalidasi koin kripto,
+  jadi set `koin_pilihan` manual bila ingin menghindari instrumen non-kripto.
 - `vst/pnl.sync_all(users, live)`: tiap run, baris `trade_history`
   `status=open` dicocokkan `fetch_position_history` BingX per simbol
   (wajib `params={"until": now_ms}` — API BingX menolak tanpa `endTs`);

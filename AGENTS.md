@@ -104,8 +104,9 @@ gh run view <run-id> -R sabar2023/robot-otomatis --log
   6,0% (`VST_SL_PCT`/`VST_TP_PCT`), plus **TP parsial** `TP1_PCT` 1,5% untuk
   `TP1_FRACTION` 70% posisi (`VST_TP1_PCT`/`VST_TP1_FRACTION`); TP1 aktif hanya bila
   `TP1_PCT < 0,9 × TP`. Mode `atr` = SL ATR×1.5 clamp 1–4,5%, TP ATR×4 clamp 3–12%.
-  Override user (`sl_pct`/`tp_pct`) clamp 0.5–4,5% / 0.5–50%. `leverage` clamp
-  5–20x (default 10, `VST_LEVERAGE_MAX`; owner diset 15x). `margin_pct` = porsi
+  Override user (`sl_pct`/`tp_pct`) clamp 0.5-4,5% / 0.5-50%. `leverage` clamp
+  5-`VST_LEVERAGE_MAX` (default 20; **Variabel repo saat ini diset 5** sehingga
+  semua order efektif 5x, termasuk owner yang nilai DB-nya 15x). `margin_pct` = porsi
   saldo per order (default 10%). Return: `entry, stop_loss, take_profit, rr, atr,
   sl_distance_pct, tp_distance_pct, tp1, tp1_pct, tp1_fraction, margin_pct, leverage`.
 - TP parsial: order entry membawa SL penuh + TP akhir untuk sisa 30%; setelah entry
